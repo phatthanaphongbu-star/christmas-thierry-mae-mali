@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b3b">
+  <meta property="og:title" content="Merry Christmas, Khun Thierry & Mae Mali!">
+  <meta property="og:description" content="A little Christmas greeting, made with love.">
+  <meta property="og:image" content="christmas-card.png">
+  <title>Merry Christmas | Khun Thierry & Mae Mali</title>
+  <style>
+    :root {
+      --navy: #071b3b;
+      --gold: #f6d477;
+      --cream: #fff8e8;
+      --red: #9f1826;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 15% 15%, #1b4771 0, transparent 30%),
+        radial-gradient(circle at 85% 80%, #3b1728 0, transparent 28%),
+        linear-gradient(145deg, #030d20, var(--navy) 55%, #180f27);
+      overflow-x: hidden;
+    }
+    .snow {
+      position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 3;
+    }
+    .flake {
+      position: absolute; top: -20px; color: white; opacity: .8;
+      animation: fall linear infinite;
+      text-shadow: 0 0 8px #fff;
+    }
+    @keyframes fall {
+      to { transform: translate3d(35px, 110vh, 0) rotate(360deg); }
+    }
+    .card {
+      width: min(100%, 850px);
+      position: relative;
+      padding: clamp(14px, 3vw, 28px);
+      border: 1px solid rgba(246,212,119,.75);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+      box-shadow: 0 24px 80px rgba(0,0,0,.5), inset 0 0 30px rgba(246,212,119,.07);
+      text-align: center;
+      z-index: 1;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      color: var(--gold); letter-spacing: .28em; text-transform: uppercase;
+      font: 600 11px/1.5 Arial, sans-serif; margin: 4px 0 14px;
+    }
+    h1 {
+      color: var(--gold); font-size: clamp(34px, 7vw, 64px);
+      line-height: 1.02; margin: 0 0 18px;
+      font-style: italic; font-weight: 500;
+      text-shadow: 0 3px 18px rgba(246,212,119,.25);
+    }
+    .art {
+      display: block; width: 100%; height: auto; border-radius: 14px;
+      border: 1px solid rgba(246,212,119,.45);
+      box-shadow: 0 12px 35px rgba(0,0,0,.38);
+    }
+    .message {
+      max-width: 650px; margin: 22px auto 8px;
+      font-size: clamp(17px, 3vw, 22px); line-height: 1.6;
+      color: #fff9ec;
+    }
+    .names {
+      color: var(--gold); font-size: clamp(23px, 4vw, 34px);
+      font-style: italic; margin: 12px 0 18px;
+    }
+    .rule {
+      width: min(220px, 55%); height: 1px; margin: 18px auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    button {
+      border: 1px solid var(--gold); border-radius: 999px;
+      background: linear-gradient(135deg, #f8df9b, #d6a83f);
+      color: #271707; padding: 13px 25px; cursor: pointer;
+      font: 700 14px Arial, sans-serif; letter-spacing: .04em;
+      box-shadow: 0 7px 22px rgba(0,0,0,.25);
+      transition: transform .2s, filter .2s;
+    }
+    button:hover { transform: translateY(-2px); filter: brightness(1.07); }
+    .hidden-note {
+      display: none; margin: 18px auto 0; max-width: 570px;
+      padding: 16px 18px; border-radius: 14px;
+      color: #fff6df; background: rgba(255,255,255,.07);
+      border: 1px solid rgba(246,212,119,.35); line-height: 1.65;
+    }
+    .hidden-note.show { display: block; animation: appear .5s ease both; }
+    @keyframes appear { from {opacity:0; transform:translateY(8px)} to {opacity:1; transform:none} }
+    footer { margin-top: 24px; color: rgba(255,248,232,.65); font: 11px Arial,sans-serif; letter-spacing:.08em; }
+    @media (max-width: 520px) {
+      body { padding: 14px 10px; }
+      .card { padding: 14px 12px 20px; border-radius: 18px; }
+      .eyebrow { letter-spacing: .18em; }
+      .message { margin-top: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <main class="card">
+    <p class="eyebrow">A little note for the festive season</p>
+    <h1>Merry Christmas!</h1>
+
+    <img class="art" src="christmas-card.png"
+         alt="Christmas greeting card for Khun Thierry and Mae Mali">
+
+    <p class="message">
+      Wishing you a magical Christmas filled with joy, warmth and beautiful moments,
+      and a wonderful New Year 2027.
+    </p>
+    <div class="rule"></div>
+    <p class="names">Khun Thierry &amp; Mae Mali ♡</p>
+
+    <button type="button" id="openBtn" aria-expanded="false" aria-controls="note">
+      Open your Christmas message
+    </button>
+    <div class="hidden-note" id="note">
+      May the year ahead bring you good health, happiness, and countless reasons to smile.
+      Sending you warmest wishes this Christmas and always. ✨
+    </div>
+
+    <footer>MADE WITH LOVE · CHRISTMAS 2026</footer>
+  </main>
+
+  <script>
+    const snow = document.getElementById("snow");
+    for (let i = 0; i < 34; i++) {
+      const flake = document.createElement("span");
+      flake.className = "flake";
+      flake.textContent = Math.random() > 0.5 ? "❄" : "•";
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.fontSize = (8 + Math.random() * 13) + "px";
+      flake.style.animationDuration = (7 + Math.random() * 12) + "s";
+      flake.style.animationDelay = (-Math.random() * 18) + "s";
+      snow.appendChild(flake);
+    }
+
+    const button = document.getElementById("openBtn");
+    const note = document.getElementById("note");
+    button.addEventListener("click", () => {
+      const isOpen = note.classList.toggle("show");
+      button.setAttribute("aria-expanded", String(isOpen));
+      button.textContent = isOpen ? "Close message" : "Open your Christmas message";
+    });
+  </script>
+</body>
+</html>
